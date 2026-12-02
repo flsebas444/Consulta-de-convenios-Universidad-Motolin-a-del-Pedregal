@@ -1,0 +1,4029 @@
+
+/* ==================================================
+   UNIVERSIDAD MOTOLINÍA DEL PEDREGAL
+   PORTAL DE CONSULTA DE CONVENIOS
+   ARCHIVO: style.css
+   ================================================== */
+
+
+/* ==================================================
+   1. VARIABLES INSTITUCIONALES
+   ================================================== */
+
+:root {
+
+    --azul-marino: #0d2245;
+    --azul-institucional: #153b70;
+    --azul-secundario: #2458a5;
+    --azul-claro: #eaf1fb;
+
+    --dorado: #c6a568;
+    --dorado-claro: #e4c990;
+
+    --blanco: #ffffff;
+    --fondo: #f4f7fb;
+
+    --texto: #243247;
+    --texto-secundario: #64748b;
+    --borde: #e2e8f0;
+
+    --verde: #16834b;
+    --verde-claro: #e8f7ee;
+
+    --amarillo: #b77908;
+    --amarillo-claro: #fff5d6;
+
+    --rojo: #c33b3b;
+    --rojo-claro: #fceaea;
+
+    --gris: #64748b;
+    --gris-claro: #edf0f4;
+
+    --sombra: 0 5px 20px rgba(13, 34, 69, .07);
+
+    --sombra-hover: 0 15px 35px rgba(13, 34, 69, .14);
+
+    --radio: 16px;
+
+    --transicion: all .3s ease;
+
+}
+
+
+/* ==================================================
+   2. CONFIGURACIÓN GENERAL
+   ================================================== */
+
+* {
+
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+
+}
+
+html {
+
+    scroll-behavior: smooth;
+    scroll-padding-top: 120px;
+
+}
+
+body {
+
+    font-family: 'Montserrat', Arial, sans-serif;
+
+    background: var(--fondo);
+
+    color: var(--texto);
+
+    line-height: 1.7;
+
+    min-height: 100vh;
+
+}
+
+a {
+
+    text-decoration: none;
+    color: inherit;
+
+}
+
+button,
+input,
+select {
+
+    font-family: inherit;
+
+}
+
+button {
+
+    cursor: pointer;
+
+}
+
+button:disabled {
+
+    opacity: .45;
+    cursor: not-allowed;
+
+}
+
+img {
+
+    display: block;
+    max-width: 100%;
+
+}
+
+[hidden] {
+
+    display: none !important;
+
+}
+
+:focus-visible {
+
+    outline: 3px solid var(--azul-secundario);
+    outline-offset: 4px;
+
+}
+
+::selection {
+
+    background: var(--azul-institucional);
+    color: var(--blanco);
+
+}
+
+.contenedor {
+
+    width: 90%;
+    max-width: 1450px;
+    margin: 0 auto;
+
+}
+
+
+/* ==================================================
+   3. ENCABEZADO INSTITUCIONAL
+   ================================================== */
+
+.encabezado {
+
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+
+    background: var(--azul-marino);
+    color: var(--blanco);
+
+    border-bottom: 3px solid var(--dorado);
+
+    box-shadow: 0 4px 20px rgba(0, 0, 0, .12);
+
+}
+
+.encabezado-contenido {
+
+    min-height: 105px;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 25px;
+
+    padding: 15px 0;
+
+}
+
+.identidad-institucional {
+
+    display: flex;
+    align-items: center;
+
+    gap: 18px;
+
+}
+
+.logo-ump {
+
+    width: 75px;
+    height: 75px;
+
+    object-fit: contain;
+
+    flex-shrink: 0;
+
+}
+
+.identidad-texto h1 {
+
+    font-size: 18px;
+    font-weight: 800;
+
+    line-height: 1.4;
+
+}
+
+.identidad-texto p {
+
+    color: #cbd5e1;
+
+    font-size: 12px;
+
+    letter-spacing: 1px;
+
+    margin-top: 3px;
+
+}
+
+
+/* ==================================================
+   4. MENÚ DE NAVEGACIÓN
+   ================================================== */
+
+.navegacion {
+
+    display: flex;
+    align-items: center;
+
+    gap: 25px;
+
+}
+
+.navegacion a {
+
+    font-size: 13px;
+    font-weight: 600;
+
+    position: relative;
+
+    transition: var(--transicion);
+
+}
+
+.navegacion a:hover {
+
+    color: var(--dorado-claro);
+
+}
+
+.navegacion a::after {
+
+    content: '';
+
+    position: absolute;
+
+    bottom: -7px;
+    left: 0;
+
+    width: 0;
+    height: 2px;
+
+    background: var(--dorado);
+
+    transition: width .3s ease;
+
+}
+
+.navegacion a:hover::after {
+
+    width: 100%;
+
+}
+
+.btn-administracion {
+
+    display: flex;
+    align-items: center;
+
+    gap: 8px;
+
+    background: transparent;
+
+    color: var(--blanco);
+
+    border: 1px solid rgba(255, 255, 255, .35);
+
+    border-radius: 9px;
+
+    padding: 12px 17px;
+
+    font-size: 12px;
+    font-weight: 700;
+
+    transition: var(--transicion);
+
+}
+
+.btn-administracion:hover {
+
+    background: var(--blanco);
+    color: var(--azul-marino);
+
+}
+
+.menu-movil {
+
+    display: none;
+
+    background: transparent;
+    border: none;
+
+    color: var(--blanco);
+
+    font-size: 25px;
+
+}
+
+
+/* ==================================================
+   5. PORTADA PRINCIPAL
+   ================================================== */
+
+.hero {
+
+    min-height: 445px;
+
+    background:
+
+        radial-gradient(
+            circle at 85% 20%,
+            rgba(255, 255, 255, .10),
+            transparent 35%
+        ),
+
+        linear-gradient(
+            135deg,
+            #0d2245,
+            #153b70 60%,
+            #2458a5
+        );
+
+    color: var(--blanco);
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    text-align: center;
+
+    padding: 80px 0 110px;
+
+    position: relative;
+
+    overflow: hidden;
+
+}
+
+.hero::before,
+.hero::after {
+
+    content: '';
+
+    position: absolute;
+
+    border: 1px solid rgba(255, 255, 255, .10);
+
+    border-radius: 50%;
+
+    pointer-events: none;
+
+}
+
+.hero::before {
+
+    width: 450px;
+    height: 450px;
+
+    right: -150px;
+    top: -180px;
+
+}
+
+.hero::after {
+
+    width: 350px;
+    height: 350px;
+
+    left: -170px;
+    bottom: -190px;
+
+}
+
+.hero-contenido {
+
+    position: relative;
+
+    z-index: 1;
+
+    max-width: 1050px;
+
+    animation: aparecer .8s ease;
+
+}
+
+.hero-etiqueta {
+
+    display: inline-block;
+
+    color: var(--dorado-claro);
+
+    font-size: 12px;
+    font-weight: 800;
+
+    letter-spacing: 3px;
+
+    margin-bottom: 20px;
+
+}
+
+.hero h2 {
+
+    font-size: clamp(30px, 5vw, 54px);
+
+    font-weight: 800;
+
+    line-height: 1.2;
+
+    margin-bottom: 25px;
+
+}
+
+.hero p {
+
+    max-width: 750px;
+
+    margin: 0 auto 30px;
+
+    font-size: 16px;
+
+    line-height: 1.9;
+
+    color: #e2e8f0;
+
+}
+
+.btn-explorar {
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: 12px;
+
+    background: var(--blanco);
+    color: var(--azul-marino);
+
+    border-radius: 9px;
+
+    padding: 15px 28px;
+
+    font-size: 14px;
+    font-weight: 700;
+
+    transition: var(--transicion);
+
+}
+
+.btn-explorar:hover {
+
+    background: var(--dorado-claro);
+
+    transform: translateY(-4px);
+
+    box-shadow: var(--sombra-hover);
+
+}
+
+
+/* ==================================================
+   6. ESTADÍSTICAS GENERALES
+   ================================================== */
+
+.estadisticas {
+
+    position: relative;
+
+    z-index: 2;
+
+    margin-top: -48px;
+
+    margin-bottom: 65px;
+
+}
+
+.estadisticas-grid {
+
+    display: grid;
+
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+
+    gap: 20px;
+
+}
+
+.tarjeta-estadistica {
+
+    background: var(--blanco);
+
+    padding: 27px 15px;
+
+    border-radius: var(--radio);
+
+    border-bottom: 4px solid currentColor;
+
+    box-shadow: var(--sombra);
+
+    text-align: center;
+
+    transition: var(--transicion);
+
+}
+
+.tarjeta-estadistica:hover {
+
+    transform: translateY(-7px);
+
+    box-shadow: var(--sombra-hover);
+
+}
+
+.icono-estadistica {
+
+    font-size: 29px;
+
+    margin-bottom: 12px;
+
+}
+
+.numero-estadistica {
+
+    display: block;
+
+    font-size: 40px;
+
+    font-weight: 800;
+
+    line-height: 1.3;
+
+}
+
+.tarjeta-estadistica h3 {
+
+    font-size: 12px;
+
+    font-weight: 600;
+
+    color: var(--texto-secundario);
+
+    margin-top: 10px;
+
+}
+
+.tarjeta-estadistica.total {
+
+    color: var(--azul-secundario);
+
+}
+
+.tarjeta-estadistica.vigente {
+
+    color: var(--verde);
+
+}
+
+.tarjeta-estadistica.por-vencer {
+
+    color: var(--amarillo);
+
+}
+
+.tarjeta-estadistica.vencido {
+
+    color: var(--rojo);
+
+}
+
+.tarjeta-estadistica.pendiente {
+
+    color: var(--gris);
+
+}
+
+
+/* ==================================================
+   7. ENCABEZADOS DE SECCIONES
+   ================================================== */
+
+.encabezado-seccion {
+
+    text-align: center;
+
+    margin-bottom: 40px;
+
+}
+
+.subtitulo-seccion {
+
+    display: inline-block;
+
+    color: var(--azul-secundario);
+
+    font-size: 11px;
+    font-weight: 800;
+
+    letter-spacing: 2px;
+
+    margin-bottom: 12px;
+
+}
+
+.encabezado-seccion h2 {
+
+    color: var(--azul-marino);
+
+    font-size: clamp(25px, 4vw, 35px);
+
+    font-weight: 800;
+
+    margin-bottom: 18px;
+
+}
+
+.encabezado-seccion h2::after {
+
+    content: '';
+
+    display: block;
+
+    width: 65px;
+    height: 4px;
+
+    background: var(--dorado);
+
+    margin: 15px auto 0;
+
+    border-radius: 10px;
+
+}
+
+.encabezado-seccion p {
+
+    color: var(--texto-secundario);
+
+    font-size: 14px;
+
+    max-width: 750px;
+
+    margin: auto;
+
+}
+
+
+/* ==================================================
+   8. CATEGORÍAS DE CONVENIOS
+   ================================================== */
+
+.seccion-categorias {
+
+    padding: 20px 0 75px;
+
+}
+
+.categorias-grid {
+
+    display: grid;
+
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+
+    gap: 25px;
+
+}
+
+.tarjeta-categoria {
+
+    background: var(--blanco);
+
+    border: 1px solid var(--borde);
+
+    border-radius: var(--radio);
+
+    padding: 30px 22px;
+
+    text-align: center;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    position: relative;
+
+    overflow: hidden;
+
+    box-shadow: var(--sombra);
+
+    transition: var(--transicion);
+
+}
+
+.tarjeta-categoria::before {
+
+    content: '';
+
+    position: absolute;
+
+    top: 0;
+    left: 0;
+
+    width: 100%;
+    height: 4px;
+
+    background: var(--azul-secundario);
+
+    transform: scaleX(0);
+
+    transition: transform .3s ease;
+
+}
+
+.tarjeta-categoria:hover {
+
+    transform: translateY(-8px);
+
+    box-shadow: var(--sombra-hover);
+
+    border-color: var(--azul-secundario);
+
+}
+
+.tarjeta-categoria:hover::before {
+
+    transform: scaleX(1);
+
+}
+
+.tarjeta-categoria.activa {
+
+    background: var(--azul-claro);
+
+    border-color: var(--azul-secundario);
+
+}
+
+.icono-categoria {
+
+    width: 78px;
+    height: 78px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: var(--azul-claro);
+
+    color: var(--azul-secundario);
+
+    border-radius: 20px;
+
+    font-size: 30px;
+
+    margin-bottom: 20px;
+
+    transition: var(--transicion);
+
+}
+
+.tarjeta-categoria:hover .icono-categoria {
+
+    background: var(--azul-institucional);
+
+    color: var(--blanco);
+
+    transform: scale(1.08);
+
+}
+
+.tarjeta-categoria h3 {
+
+    font-size: 17px;
+
+    font-weight: 700;
+
+    color: var(--azul-marino);
+
+    margin-bottom: 12px;
+
+}
+
+.tarjeta-categoria p {
+
+    font-size: 13px;
+
+    color: var(--texto-secundario);
+
+    line-height: 1.8;
+
+    margin-bottom: 20px;
+
+}
+
+.cantidad-categoria {
+
+    display: inline-block;
+
+    color: var(--azul-secundario);
+
+    background: var(--azul-claro);
+
+    padding: 5px 13px;
+
+    border-radius: 30px;
+
+    font-size: 11px;
+    font-weight: 700;
+
+    margin-top: auto;
+    margin-bottom: 18px;
+
+}
+
+.btn-categoria {
+
+    width: 100%;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: 10px;
+
+    background: transparent;
+
+    color: var(--azul-secundario);
+
+    border: 1px solid var(--azul-secundario);
+
+    border-radius: 8px;
+
+    padding: 12px 14px;
+
+    font-size: 12px;
+    font-weight: 700;
+
+    transition: var(--transicion);
+
+}
+
+.btn-categoria:hover {
+
+    background: var(--azul-institucional);
+
+    color: var(--blanco);
+
+}
+
+.btn-categoria i {
+
+    transition: transform .3s ease;
+
+}
+
+.btn-categoria:hover i {
+
+    transform: translateX(4px);
+
+}
+
+
+/* ==================================================
+   9. DIRECTORIO DE CONVENIOS
+   ================================================== */
+
+.seccion-directorio {
+
+    padding: 65px 0 85px;
+
+    background: #edf2f8;
+
+    border-top: 1px solid var(--borde);
+
+    border-bottom: 1px solid var(--borde);
+
+}
+
+
+/* ==================================================
+   10. BUSCADOR Y FILTROS
+   ================================================== */
+
+.panel-filtros {
+
+    background: var(--blanco);
+
+    border: 1px solid var(--borde);
+
+    border-radius: var(--radio);
+
+    padding: 28px;
+
+    box-shadow: var(--sombra);
+
+    margin-bottom: 25px;
+
+}
+
+.grupo-buscador {
+
+    margin-bottom: 22px;
+
+}
+
+.grupo-buscador label,
+.grupo-filtro label {
+
+    display: block;
+
+    color: var(--azul-marino);
+
+    font-size: 12px;
+
+    font-weight: 700;
+
+    margin-bottom: 8px;
+
+}
+
+.campo-buscador {
+
+    position: relative;
+
+}
+
+.campo-buscador i {
+
+    position: absolute;
+
+    top: 50%;
+    left: 18px;
+
+    transform: translateY(-50%);
+
+    color: var(--texto-secundario);
+
+    pointer-events: none;
+
+}
+
+.campo-buscador input {
+
+    width: 100%;
+
+    height: 52px;
+
+    background: #f8fafc;
+
+    color: var(--texto);
+
+    border: 1px solid var(--borde);
+
+    border-radius: 9px;
+
+    padding: 12px 15px 12px 48px;
+
+    font-size: 13px;
+
+    transition: var(--transicion);
+
+}
+
+.campo-buscador input:focus {
+
+    background: var(--blanco);
+
+    border-color: var(--azul-secundario);
+
+    box-shadow: 0 0 0 3px rgba(36, 88, 165, .10);
+
+}
+
+.filtros-grid {
+
+    display: grid;
+
+    grid-template-columns: repeat(3, minmax(0, 1fr)) auto;
+
+    align-items: end;
+
+    gap: 18px;
+
+}
+
+.grupo-filtro {
+
+    min-width: 0;
+
+}
+
+.grupo-filtro select {
+
+    width: 100%;
+
+    min-height: 46px;
+
+    background: #f8fafc;
+
+    color: var(--texto);
+
+    border: 1px solid var(--borde);
+
+    border-radius: 8px;
+
+    padding: 12px;
+
+    font-size: 12px;
+
+    cursor: pointer;
+
+    transition: var(--transicion);
+
+}
+
+.grupo-filtro select:focus {
+
+    border-color: var(--azul-secundario);
+
+    background: var(--blanco);
+
+}
+
+.btn-limpiar {
+
+    min-height: 46px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: 8px;
+
+    background: var(--azul-claro);
+
+    color: var(--azul-institucional);
+
+    border: none;
+
+    border-radius: 8px;
+
+    padding: 12px 18px;
+
+    font-size: 12px;
+    font-weight: 700;
+
+    transition: var(--transicion);
+
+}
+
+.btn-limpiar:hover {
+
+    background: var(--azul-institucional);
+
+    color: var(--blanco);
+
+}
+
+
+/* ==================================================
+   11. SEMÁFORO DE VIGENCIAS
+   ================================================== */
+
+.leyenda-estados {
+
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+
+    gap: 12px;
+
+    margin-bottom: 25px;
+
+}
+
+.leyenda-item {
+
+    display: inline-flex;
+    align-items: center;
+
+    gap: 7px;
+
+    padding: 7px 13px;
+
+    background: var(--blanco);
+
+    border: 1px solid var(--borde);
+
+    border-radius: 30px;
+
+    color: var(--texto-secundario);
+
+    font-size: 11px;
+
+    font-weight: 600;
+
+}
+
+.punto-estado {
+
+    display: inline-block;
+
+    width: 9px;
+    height: 9px;
+
+    border-radius: 50%;
+
+    flex-shrink: 0;
+
+}
+
+.punto-estado.vigente {
+
+    background: var(--verde);
+
+}
+
+.punto-estado.por-vencer {
+
+    background: var(--amarillo);
+
+}
+
+.punto-estado.vencido {
+
+    background: var(--rojo);
+
+}
+
+.punto-estado.pendiente {
+
+    background: var(--azul-secundario);
+
+}
+
+.punto-estado.sin-vigencia {
+
+    background: var(--gris);
+
+}
+
+
+/* ETIQUETAS DE ESTADO */
+
+.estado-convenio,
+#modal-estado {
+
+    display: inline-flex;
+    align-items: center;
+
+    gap: 6px;
+
+    width: fit-content;
+
+    padding: 7px 13px;
+
+    border-radius: 30px;
+
+    font-size: 11px;
+
+    font-weight: 700;
+
+}
+
+.estado-convenio.vigente,
+#modal-estado.vigente {
+
+    background: var(--verde-claro);
+
+    color: var(--verde);
+
+}
+
+.estado-convenio.por-vencer,
+#modal-estado.por-vencer {
+
+    background: var(--amarillo-claro);
+
+    color: var(--amarillo);
+
+}
+
+.estado-convenio.vencido,
+#modal-estado.vencido {
+
+    background: var(--rojo-claro);
+
+    color: var(--rojo);
+
+}
+
+.estado-convenio.pendiente,
+#modal-estado.pendiente {
+
+    background: var(--azul-claro);
+
+    color: var(--azul-secundario);
+
+}
+
+.estado-convenio.sin-vigencia,
+#modal-estado.sin-vigencia {
+
+    background: var(--gris-claro);
+
+    color: var(--gris);
+
+}
+
+
+/* ==================================================
+   12. BARRA DE RESULTADOS
+   ================================================== */
+
+.barra-resultados {
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 15px;
+
+    margin-bottom: 25px;
+
+}
+
+#contador-resultados {
+
+    color: var(--texto-secundario);
+
+    font-size: 13px;
+
+    font-weight: 600;
+
+}
+
+.controles-vista {
+
+    display: flex;
+
+    gap: 8px;
+
+}
+
+.btn-vista {
+
+    width: 42px;
+    height: 42px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: var(--blanco);
+
+    color: var(--texto-secundario);
+
+    border: 1px solid var(--borde);
+
+    border-radius: 8px;
+
+    font-size: 16px;
+
+    transition: var(--transicion);
+
+}
+
+.btn-vista:hover,
+.btn-vista[aria-pressed="true"] {
+
+    background: var(--azul-institucional);
+
+    color: var(--blanco);
+
+    border-color: var(--azul-institucional);
+
+}
+
+
+/* ==================================================
+   13. TARJETAS DE CONVENIOS
+   ================================================== */
+
+.convenios-grid {
+
+    display: grid;
+
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+
+    gap: 25px;
+
+    align-items: stretch;
+
+}
+
+.tarjeta-convenio {
+
+    background: var(--blanco);
+
+    border: 1px solid var(--borde);
+
+    border-radius: var(--radio);
+
+    overflow: hidden;
+
+    display: flex;
+    flex-direction: column;
+
+    box-shadow: var(--sombra);
+
+    transition: var(--transicion);
+
+    animation: aparecer .4s ease;
+
+}
+
+.tarjeta-convenio:hover {
+
+    transform: translateY(-7px);
+
+    box-shadow: var(--sombra-hover);
+
+}
+
+.convenio-imagen {
+
+    height: 190px;
+
+    background: #f8fafc;
+
+    border-bottom: 1px solid var(--borde);
+
+    padding: 40px 30px 25px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    position: relative;
+
+}
+
+.logo-institucion {
+
+    width: 100%;
+    height: 100%;
+
+    max-width: 250px;
+
+    object-fit: contain;
+
+    transition: transform .3s ease;
+
+}
+
+.tarjeta-convenio:hover .logo-institucion {
+
+    transform: scale(1.05);
+
+}
+
+.convenio-imagen .estado-convenio {
+
+    position: absolute;
+
+    top: 12px;
+    right: 12px;
+
+    z-index: 1;
+
+}
+
+.convenio-contenido {
+
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+
+    flex: 1;
+
+    min-width: 0;
+
+    padding: 25px;
+
+}
+
+.tipo-convenio {
+
+    display: block;
+
+    color: var(--azul-secundario);
+
+    font-size: 10px;
+
+    font-weight: 800;
+
+    letter-spacing: 1.2px;
+
+    text-transform: uppercase;
+
+    margin-bottom: 10px;
+
+}
+
+.nombre-convenio {
+
+    color: var(--azul-marino);
+
+    font-size: 20px;
+
+    font-weight: 800;
+
+    line-height: 1.4;
+
+    margin-bottom: 12px;
+
+    overflow-wrap: anywhere;
+
+}
+
+.descripcion-convenio {
+
+    color: var(--texto-secundario);
+
+    font-size: 13px;
+
+    line-height: 1.8;
+
+    margin-bottom: 20px;
+
+    display: -webkit-box;
+
+    -webkit-line-clamp: 3;
+    line-clamp: 3;
+
+    -webkit-box-orient: vertical;
+
+    overflow: hidden;
+
+}
+
+
+/* ==================================================
+   14. BENEFICIOS DESTACADOS EN TARJETAS
+   ================================================== */
+
+.beneficios-destacados {
+
+    display: grid;
+
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+
+    gap: 9px;
+
+    width: 100%;
+
+    margin-bottom: 20px;
+
+}
+
+.beneficios-destacados:empty {
+
+    display: none;
+
+}
+
+.beneficio-destacado {
+
+    min-width: 0;
+
+    background: var(--azul-claro);
+
+    border: 1px solid #dbe7f8;
+
+    border-radius: 10px;
+
+    padding: 15px 7px;
+
+    text-align: center;
+
+    transition: var(--transicion);
+
+}
+
+.beneficio-destacado:hover {
+
+    background: var(--azul-institucional);
+
+    color: var(--blanco);
+
+    transform: translateY(-3px);
+
+}
+
+.beneficio-porcentaje {
+
+    display: block;
+
+    color: var(--azul-institucional);
+
+    font-size: clamp(18px, 2vw, 26px);
+
+    font-weight: 800;
+
+    line-height: 1.3;
+
+}
+
+.beneficio-titulo {
+
+    display: block;
+
+    color: var(--texto-secundario);
+
+    font-size: 10px;
+
+    font-weight: 600;
+
+    line-height: 1.5;
+
+    margin-top: 6px;
+
+    overflow-wrap: anywhere;
+
+}
+
+.beneficio-destacado:hover .beneficio-porcentaje,
+.beneficio-destacado:hover .beneficio-titulo {
+
+    color: var(--blanco);
+
+}
+
+
+/* ==================================================
+   15. VIGENCIA DE LAS TARJETAS
+   ================================================== */
+
+.vigencia-convenio {
+
+    display: flex;
+    align-items: center;
+
+    gap: 8px;
+
+    width: 100%;
+
+    margin-top: auto;
+
+    padding: 15px 0 8px;
+
+    border-top: 1px solid var(--borde);
+
+    color: var(--texto-secundario);
+
+    font-size: 12px;
+
+}
+
+.vigencia-convenio i {
+
+    color: var(--azul-secundario);
+
+}
+
+.dias-convenio {
+
+    display: flex;
+    align-items: center;
+
+    gap: 8px;
+
+    color: var(--texto-secundario);
+
+    font-size: 11px;
+
+    margin-bottom: 18px;
+
+}
+
+.dias-convenio i {
+
+    color: var(--amarillo);
+
+}
+
+.btn-detalles {
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: 10px;
+
+    width: 100%;
+
+    margin-top: 8px;
+
+    background: var(--azul-institucional);
+
+    color: var(--blanco);
+
+    border: none;
+
+    border-radius: 9px;
+
+    padding: 14px 16px;
+
+    font-size: 12px;
+
+    font-weight: 700;
+
+    transition: var(--transicion);
+
+}
+
+.btn-detalles:hover {
+
+    background: var(--azul-marino);
+
+    box-shadow: var(--sombra-hover);
+
+}
+
+.btn-detalles i {
+
+    transition: transform .3s ease;
+
+}
+
+.btn-detalles:hover i {
+
+    transform: translateX(4px);
+
+}
+
+
+/* ==================================================
+   16. VISTA DE LISTA
+   ================================================== */
+
+.convenios-grid.vista-lista {
+
+    grid-template-columns: 1fr;
+
+}
+
+.vista-lista .tarjeta-convenio {
+
+    flex-direction: row;
+
+}
+
+.vista-lista .convenio-imagen {
+
+    width: 250px;
+
+    min-height: 240px;
+
+    height: auto;
+
+    flex-shrink: 0;
+
+    border-bottom: none;
+
+    border-right: 1px solid var(--borde);
+
+}
+
+.vista-lista .logo-institucion {
+
+    max-height: 150px;
+
+}
+
+.vista-lista .convenio-contenido {
+
+    flex: 1;
+
+}
+
+.vista-lista .beneficios-destacados {
+
+    max-width: 400px;
+
+}
+
+.vista-lista .btn-detalles {
+
+    width: auto;
+
+    min-width: 190px;
+
+    align-self: flex-end;
+
+}
+
+
+/* ==================================================
+   17. SIN RESULTADOS
+   ================================================== */
+
+.sin-resultados {
+
+    background: var(--blanco);
+
+    border: 1px dashed #b9c9dd;
+
+    border-radius: var(--radio);
+
+    padding: 65px 20px;
+
+    text-align: center;
+
+}
+
+.sin-resultados i {
+
+    font-size: 55px;
+
+    color: #b4c4da;
+
+    margin-bottom: 20px;
+
+}
+
+.sin-resultados h3 {
+
+    color: var(--azul-marino);
+
+    margin-bottom: 10px;
+
+}
+
+.sin-resultados p {
+
+    color: var(--texto-secundario);
+
+    font-size: 14px;
+
+}
+
+
+/* ==================================================
+   18. PAGINACIÓN
+   ================================================== */
+
+.paginacion {
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+
+    gap: 20px;
+
+    margin-top: 40px;
+
+}
+
+.paginacion button {
+
+    display: flex;
+    align-items: center;
+
+    gap: 10px;
+
+    background: var(--blanco);
+
+    color: var(--azul-institucional);
+
+    border: 1px solid var(--borde);
+
+    border-radius: 8px;
+
+    padding: 12px 18px;
+
+    font-size: 12px;
+
+    font-weight: 700;
+
+    transition: var(--transicion);
+
+}
+
+.paginacion button:hover:not(:disabled) {
+
+    background: var(--azul-institucional);
+
+    color: var(--blanco);
+
+}
+
+#numero-pagina {
+
+    color: var(--texto-secundario);
+
+    font-size: 13px;
+
+    font-weight: 600;
+
+}
+
+
+/* ==================================================
+   19. VENTANA EMERGENTE GENERAL
+   ================================================== */
+
+.modal {
+
+    width: min(950px, 94%);
+
+    max-height: 90vh;
+
+    margin: auto;
+
+    padding: 0;
+
+    border: none;
+
+    border-radius: 20px;
+
+    background: var(--blanco);
+
+    color: var(--texto);
+
+    box-shadow: 0 25px 90px rgba(0, 0, 0, .30);
+
+    overflow-y: auto;
+
+    overscroll-behavior: contain;
+
+}
+
+.modal[open] {
+
+    animation: abrirModal .3s ease;
+
+}
+
+.modal::backdrop {
+
+    background: rgba(5, 20, 45, .75);
+
+    backdrop-filter: blur(6px);
+
+}
+
+.modal-contenido {
+
+    position: relative;
+
+}
+
+.cerrar-modal {
+
+    position: absolute;
+
+    top: 17px;
+    right: 17px;
+
+    z-index: 10;
+
+    width: 40px;
+    height: 40px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border: none;
+
+    border-radius: 50%;
+
+    background: var(--blanco);
+
+    color: var(--azul-marino);
+
+    font-size: 18px;
+
+    box-shadow: var(--sombra);
+
+    transition: var(--transicion);
+
+}
+
+.cerrar-modal:hover {
+
+    background: var(--rojo);
+
+    color: var(--blanco);
+
+    transform: rotate(90deg);
+
+}
+
+
+/* ==================================================
+   20. ENCABEZADO DEL MODAL
+   ================================================== */
+
+.modal-encabezado {
+
+    background:
+
+        linear-gradient(
+            135deg,
+            #f8fafc,
+            #eaf1fb
+        );
+
+    border-bottom: 1px solid var(--borde);
+
+    padding: 40px 30px 30px;
+
+    text-align: center;
+
+}
+
+.modal-logo-contenedor {
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    margin-bottom: 18px;
+
+}
+
+.modal-logo,
+#modal-logo {
+
+    width: 220px;
+    height: 115px;
+
+    object-fit: contain;
+
+}
+
+.modal-categoria,
+#modal-categoria {
+
+    display: block;
+
+    color: var(--azul-secundario);
+
+    font-size: 11px;
+
+    font-weight: 800;
+
+    text-transform: uppercase;
+
+    letter-spacing: 1.5px;
+
+    margin-bottom: 12px;
+
+}
+
+#modal-titulo {
+
+    color: var(--azul-marino);
+
+    font-size: clamp(23px, 4vw, 32px);
+
+    font-weight: 800;
+
+    line-height: 1.3;
+
+    margin-bottom: 12px;
+
+}
+
+.modal-folio {
+
+    display: block;
+
+    color: var(--texto-secundario);
+
+    font-size: 11px;
+
+    font-weight: 600;
+
+    margin-bottom: 15px;
+
+}
+
+
+/* ==================================================
+   21. PESTAÑAS DEL MODAL
+   ================================================== */
+
+.modal-pestanas {
+
+    display: flex;
+
+    background: var(--blanco);
+
+    border-bottom: 1px solid var(--borde);
+
+    overflow-x: auto;
+
+    position: sticky;
+
+    top: 0;
+
+    z-index: 5;
+
+}
+
+.pestana {
+
+    flex: 1 0 auto;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: 8px;
+
+    background: transparent;
+
+    color: var(--texto-secundario);
+
+    border: none;
+
+    border-bottom: 3px solid transparent;
+
+    padding: 19px 16px;
+
+    font-size: 12px;
+
+    font-weight: 700;
+
+    white-space: nowrap;
+
+    transition: var(--transicion);
+
+}
+
+.pestana i {
+
+    font-size: 14px;
+
+}
+
+.pestana:hover {
+
+    background: var(--azul-claro);
+
+    color: var(--azul-institucional);
+
+}
+
+.pestana.activa,
+.pestana[aria-selected="true"] {
+
+    background: var(--azul-claro);
+
+    color: var(--azul-institucional);
+
+    border-bottom-color: var(--azul-institucional);
+
+}
+
+.modal-informacion {
+
+    padding: 30px;
+
+}
+
+.panel-pestana {
+
+    animation: aparecer .3s ease;
+
+}
+
+.modal-informacion h3 {
+
+    color: var(--azul-marino);
+
+    font-size: 17px;
+
+    font-weight: 800;
+
+    border-left: 4px solid var(--dorado);
+
+    padding-left: 12px;
+
+    margin: 28px 0 15px;
+
+}
+
+.panel-pestana > h3:first-child {
+
+    margin-top: 0;
+
+}
+
+.modal-informacion p,
+.modal-informacion li {
+
+    color: var(--texto-secundario);
+
+    font-size: 13px;
+
+    line-height: 1.9;
+
+    overflow-wrap: anywhere;
+
+}
+
+.modal-informacion ul,
+.modal-informacion ol {
+
+    padding-left: 22px;
+
+}
+
+.modal-informacion li {
+
+    margin-bottom: 10px;
+
+}
+
+.modal-informacion li::marker {
+
+    color: var(--azul-secundario);
+
+}
+
+
+/* ==================================================
+   22. BENEFICIOS DENTRO DEL MODAL
+   ================================================== */
+
+.modal-beneficios-grid {
+
+    display: grid;
+
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+
+    gap: 16px;
+
+    margin-bottom: 25px;
+
+}
+
+.modal-beneficios-grid:empty {
+
+    display: none;
+
+}
+
+.modal-beneficio {
+
+    display: flex;
+    align-items: center;
+
+    gap: 18px;
+
+    background: #f8fafc;
+
+    border: 1px solid var(--borde);
+
+    border-radius: 12px;
+
+    padding: 20px;
+
+    transition: var(--transicion);
+
+}
+
+.modal-beneficio:hover {
+
+    border-color: var(--azul-secundario);
+
+    box-shadow: var(--sombra);
+
+}
+
+.modal-beneficio-porcentaje {
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    min-width: 85px;
+
+    min-height: 80px;
+
+    padding: 10px;
+
+    background: var(--azul-claro);
+
+    color: var(--azul-institucional);
+
+    border-radius: 12px;
+
+    font-size: 28px;
+
+    font-weight: 800;
+
+    flex-shrink: 0;
+
+}
+
+.modal-beneficio-texto {
+
+    min-width: 0;
+
+}
+
+.modal-beneficio-texto h4 {
+
+    color: var(--azul-marino);
+
+    font-size: 13px;
+
+    font-weight: 700;
+
+    margin-bottom: 5px;
+
+}
+
+.modal-beneficio-texto p {
+
+    font-size: 11px;
+
+    line-height: 1.7;
+
+}
+
+
+/* ==================================================
+   23. PÚBLICO BENEFICIARIO Y EXCEPCIONES
+   ================================================== */
+
+.modal-publico {
+
+    display: flex;
+    align-items: center;
+
+    gap: 15px;
+
+    background: var(--azul-claro);
+
+    border-radius: 10px;
+
+    padding: 20px;
+
+}
+
+.modal-publico i {
+
+    color: var(--azul-secundario);
+
+    font-size: 24px;
+
+    flex-shrink: 0;
+
+}
+
+.modal-publico p {
+
+    color: var(--azul-marino);
+
+    font-weight: 500;
+
+}
+
+.aviso-excepciones {
+
+    display: flex;
+    align-items: flex-start;
+
+    gap: 14px;
+
+    background: var(--amarillo-claro);
+
+    border-left: 4px solid var(--amarillo);
+
+    border-radius: 8px;
+
+    padding: 20px;
+
+    margin-top: 25px;
+
+}
+
+.aviso-excepciones i {
+
+    color: var(--amarillo);
+
+    font-size: 20px;
+
+    margin-top: 3px;
+
+}
+
+.aviso-excepciones h4 {
+
+    color: #805500;
+
+    font-size: 13px;
+
+    font-weight: 800;
+
+    margin-bottom: 7px;
+
+}
+
+.aviso-excepciones p {
+
+    color: #805500;
+
+    font-size: 12px;
+
+}
+
+
+/* ==================================================
+   24. REQUISITOS Y RENOVACIÓN
+   ================================================== */
+
+#modal-requisitos,
+#modal-renovacion {
+
+    background: #f8fafc;
+
+    border: 1px solid var(--borde);
+
+    border-radius: 12px;
+
+    padding: 22px;
+
+}
+
+.seccion-renovacion {
+
+    margin-top: 25px;
+
+}
+
+.renovacion-grid {
+
+    display: grid;
+
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+
+    gap: 15px;
+
+    margin-bottom: 20px;
+
+}
+
+.renovacion-item {
+
+    background: var(--azul-claro);
+
+    border: 1px solid #dbe7f8;
+
+    border-radius: 12px;
+
+    padding: 25px 15px;
+
+    text-align: center;
+
+}
+
+.renovacion-valor {
+
+    display: block;
+
+    color: var(--azul-institucional);
+
+    font-size: 32px;
+
+    font-weight: 800;
+
+    margin-bottom: 8px;
+
+}
+
+.renovacion-titulo {
+
+    display: block;
+
+    color: var(--texto-secundario);
+
+    font-size: 12px;
+
+    font-weight: 600;
+
+}
+
+
+/* ==================================================
+   25. INFORMACIÓN DE VIGENCIA
+   ================================================== */
+
+.modal-vigencia {
+
+    display: grid;
+
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+
+    gap: 15px;
+
+}
+
+.dato-vigencia {
+
+    display: flex;
+    flex-direction: column;
+
+    gap: 8px;
+
+    background: #f8fafc;
+
+    border: 1px solid var(--borde);
+
+    border-radius: 12px;
+
+    padding: 20px;
+
+}
+
+.dato-vigencia i {
+
+    color: var(--azul-secundario);
+
+    font-size: 21px;
+
+    margin-bottom: 5px;
+
+}
+
+.dato-vigencia span {
+
+    color: var(--texto-secundario);
+
+    font-size: 11px;
+
+    font-weight: 600;
+
+}
+
+.dato-vigencia strong {
+
+    color: var(--azul-marino);
+
+    font-size: 13px;
+
+    font-weight: 800;
+
+    overflow-wrap: anywhere;
+
+}
+
+#modal-estado-vigencia.vigente {
+
+    color: var(--verde);
+
+}
+
+#modal-estado-vigencia.por-vencer {
+
+    color: var(--amarillo);
+
+}
+
+#modal-estado-vigencia.vencido {
+
+    color: var(--rojo);
+
+}
+
+#modal-estado-vigencia.pendiente {
+
+    color: var(--azul-secundario);
+
+}
+
+
+/* ==================================================
+   26. BARRA DE PROGRESO DE VIGENCIA
+   ================================================== */
+
+.progreso-vigencia {
+
+    background: #f8fafc;
+
+    border: 1px solid var(--borde);
+
+    border-radius: 12px;
+
+    padding: 24px;
+
+    margin-top: 25px;
+
+}
+
+.progreso-encabezado {
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 10px;
+
+    margin-bottom: 12px;
+
+}
+
+.progreso-encabezado span {
+
+    color: var(--texto-secundario);
+
+    font-size: 12px;
+
+    font-weight: 600;
+
+}
+
+#porcentaje-vigencia {
+
+    color: var(--azul-institucional);
+
+    font-size: 16px;
+
+    font-weight: 800;
+
+}
+
+#barra-vigencia {
+
+    display: block;
+
+    width: 100%;
+
+    height: 13px;
+
+    border: none;
+
+    border-radius: 20px;
+
+    overflow: hidden;
+
+    appearance: none;
+
+    -webkit-appearance: none;
+
+    background: #dfe7f1;
+
+}
+
+#barra-vigencia::-webkit-progress-bar {
+
+    background: #dfe7f1;
+
+    border-radius: 20px;
+
+}
+
+#barra-vigencia::-webkit-progress-value {
+
+    background: linear-gradient(
+        90deg,
+        var(--azul-institucional),
+        var(--azul-secundario)
+    );
+
+    border-radius: 20px;
+
+}
+
+#barra-vigencia::-moz-progress-bar {
+
+    background: var(--azul-secundario);
+
+    border-radius: 20px;
+
+}
+
+#mensaje-vigencia {
+
+    font-size: 12px;
+
+    margin-top: 12px;
+
+}
+
+
+/* ==================================================
+   27. CONTACTO DENTRO DEL MODAL
+   ================================================== */
+
+.modal-contactos {
+
+    display: grid;
+
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+
+    gap: 15px;
+
+    margin-bottom: 25px;
+
+}
+
+.dato-contacto {
+
+    display: flex;
+    align-items: flex-start;
+
+    gap: 15px;
+
+    background: #f8fafc;
+
+    border: 1px solid var(--borde);
+
+    border-radius: 12px;
+
+    padding: 20px;
+
+}
+
+.dato-contacto i {
+
+    color: var(--azul-secundario);
+
+    font-size: 20px;
+
+    margin-top: 4px;
+
+    flex-shrink: 0;
+
+}
+
+.dato-contacto > div {
+
+    min-width: 0;
+
+}
+
+.dato-contacto span {
+
+    display: block;
+
+    color: var(--azul-marino);
+
+    font-size: 12px;
+
+    font-weight: 700;
+
+    margin-bottom: 5px;
+
+}
+
+.dato-contacto p {
+
+    font-size: 12px;
+
+    overflow-wrap: anywhere;
+
+}
+
+.btn-whatsapp,
+.btn-sitio-web {
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: 10px;
+
+    border-radius: 9px;
+
+    padding: 13px 20px;
+
+    margin: 5px 8px 5px 0;
+
+    font-size: 12px;
+
+    font-weight: 700;
+
+    transition: var(--transicion);
+
+}
+
+.btn-whatsapp {
+
+    background: #16834b;
+
+    color: var(--blanco);
+
+}
+
+.btn-whatsapp:hover {
+
+    background: #106c3d;
+
+    transform: translateY(-3px);
+
+}
+
+.btn-sitio-web {
+
+    background: var(--azul-institucional);
+
+    color: var(--blanco);
+
+}
+
+.btn-sitio-web:hover {
+
+    background: var(--azul-marino);
+
+    transform: translateY(-3px);
+
+}
+
+
+/* ==================================================
+   28. DOCUMENTOS PDF
+   ================================================== */
+
+.documento-convenio {
+
+    display: flex;
+    align-items: center;
+
+    gap: 18px;
+
+    background: #f8fafc;
+
+    border: 1px solid var(--borde);
+
+    border-radius: 12px;
+
+    padding: 22px;
+
+    margin-top: 20px;
+
+}
+
+.icono-documento {
+
+    width: 65px;
+    height: 65px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: var(--rojo-claro);
+
+    color: var(--rojo);
+
+    border-radius: 12px;
+
+    font-size: 30px;
+
+    flex-shrink: 0;
+
+}
+
+.documento-informacion {
+
+    flex: 1;
+
+    min-width: 0;
+
+}
+
+.documento-informacion h4 {
+
+    color: var(--azul-marino);
+
+    font-size: 14px;
+
+    font-weight: 700;
+
+}
+
+.documento-informacion span {
+
+    color: var(--texto-secundario);
+
+    font-size: 11px;
+
+}
+
+.btn-documento {
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: 8px;
+
+    background: var(--azul-institucional);
+
+    color: var(--blanco);
+
+    border-radius: 8px;
+
+    padding: 12px 18px;
+
+    font-size: 12px;
+
+    font-weight: 700;
+
+    transition: var(--transicion);
+
+}
+
+.btn-documento:hover {
+
+    background: var(--azul-marino);
+
+}
+
+#documento-no-disponible {
+
+    color: var(--texto-secundario);
+
+    font-size: 12px;
+
+    font-style: italic;
+
+    margin-top: 12px;
+
+}
+
+
+/* ==================================================
+   29. TABLA DE OFERTA EDUCATIVA Y RVOE
+   ================================================== */
+
+.seccion-rvoe {
+
+    margin-top: 35px;
+
+}
+
+.tabla-responsive {
+
+    width: 100%;
+
+    overflow-x: auto;
+
+    border: 1px solid var(--borde);
+
+    border-radius: 10px;
+
+}
+
+.tabla-rvoe {
+
+    width: 100%;
+
+    min-width: 750px;
+
+    border-collapse: collapse;
+
+    font-size: 12px;
+
+}
+
+.tabla-rvoe thead {
+
+    background: var(--azul-institucional);
+
+    color: var(--blanco);
+
+}
+
+.tabla-rvoe th {
+
+    padding: 15px 12px;
+
+    text-align: left;
+
+    font-size: 11px;
+
+    font-weight: 700;
+
+}
+
+.tabla-rvoe td {
+
+    padding: 14px 12px;
+
+    border-bottom: 1px solid var(--borde);
+
+    color: var(--texto-secundario);
+
+}
+
+.tabla-rvoe tbody tr:nth-child(even) {
+
+    background: #f8fafc;
+
+}
+
+.tabla-rvoe tbody tr:hover {
+
+    background: var(--azul-claro);
+
+}
+
+.tabla-rvoe tbody tr:last-child td {
+
+    border-bottom: none;
+
+}
+
+.rvoe-estado {
+
+    display: inline-block;
+
+    border-radius: 20px;
+
+    padding: 5px 10px;
+
+    background: var(--gris-claro);
+
+    color: var(--gris);
+
+    font-size: 10px;
+
+    font-weight: 700;
+
+}
+
+.rvoe-estado.verificado {
+
+    background: var(--verde-claro);
+
+    color: var(--verde);
+
+}
+
+.btn-consulta-rvoe {
+
+    display: inline-flex;
+    align-items: center;
+
+    gap: 8px;
+
+    margin-top: 18px;
+
+    padding: 11px 16px;
+
+    border: 1px solid var(--azul-institucional);
+
+    border-radius: 8px;
+
+    color: var(--azul-institucional);
+
+    font-size: 12px;
+
+    font-weight: 700;
+
+    transition: var(--transicion);
+
+}
+
+.btn-consulta-rvoe:hover {
+
+    background: var(--azul-institucional);
+
+    color: var(--blanco);
+
+}
+
+
+/* ==================================================
+   30. PIE DE LA VENTANA EMERGENTE
+   ================================================== */
+
+.modal-pie {
+
+    padding: 20px 25px;
+
+    background: var(--azul-marino);
+
+    color: var(--blanco);
+
+    text-align: center;
+
+}
+
+.modal-pie p {
+
+    font-size: 11px;
+
+    font-weight: 600;
+
+}
+
+.modal-pie span {
+
+    color: #cbd5e1;
+
+    font-weight: 400;
+
+}
+
+
+/* ==================================================
+   31. CONTACTO INSTITUCIONAL
+   ================================================== */
+
+.seccion-contacto {
+
+    padding: 70px 0;
+
+    background: var(--blanco);
+
+}
+
+.contacto-grid {
+
+    display: grid;
+
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+
+    gap: 20px;
+
+}
+
+.tarjeta-contacto {
+
+    background: #f8fafc;
+
+    border: 1px solid var(--borde);
+
+    border-radius: var(--radio);
+
+    padding: 30px 18px;
+
+    text-align: center;
+
+    transition: var(--transicion);
+
+}
+
+.tarjeta-contacto:hover {
+
+    transform: translateY(-6px);
+
+    box-shadow: var(--sombra-hover);
+
+    border-color: var(--azul-secundario);
+
+}
+
+.tarjeta-contacto i {
+
+    color: var(--azul-secundario);
+
+    font-size: 30px;
+
+    margin-bottom: 18px;
+
+}
+
+.tarjeta-contacto h3 {
+
+    color: var(--azul-marino);
+
+    font-size: 14px;
+
+    font-weight: 700;
+
+    margin-bottom: 12px;
+
+}
+
+.tarjeta-contacto p,
+.tarjeta-contacto a {
+
+    color: var(--texto-secundario);
+
+    font-size: 12px;
+
+    line-height: 1.8;
+
+    overflow-wrap: anywhere;
+
+}
+
+.tarjeta-contacto a:hover {
+
+    color: var(--azul-secundario);
+
+    text-decoration: underline;
+
+}
+
+
+/* ==================================================
+   32. MÓDULO DE ADMINISTRACIÓN
+   ================================================== */
+
+.modal-administracion {
+
+    max-width: 500px;
+
+}
+
+.administracion-encabezado {
+
+    background: var(--azul-marino);
+
+    color: var(--blanco);
+
+    padding: 40px 25px;
+
+    text-align: center;
+
+}
+
+.administracion-encabezado img {
+
+    width: 100px;
+    height: 100px;
+
+    object-fit: contain;
+
+    margin: 0 auto 20px;
+
+}
+
+.administracion-encabezado h2 {
+
+    font-size: 23px;
+
+    font-weight: 800;
+
+    margin-bottom: 10px;
+
+}
+
+.administracion-encabezado p {
+
+    color: #cbd5e1;
+
+    font-size: 13px;
+
+}
+
+.aviso-administracion {
+
+    text-align: center;
+
+    padding: 45px 30px;
+
+}
+
+.aviso-administracion i {
+
+    color: var(--azul-secundario);
+
+    font-size: 45px;
+
+    margin-bottom: 20px;
+
+}
+
+.aviso-administracion h3 {
+
+    color: var(--azul-marino);
+
+    font-size: 19px;
+
+    margin-bottom: 15px;
+
+}
+
+.aviso-administracion p {
+
+    color: var(--texto-secundario);
+
+    font-size: 13px;
+
+    line-height: 1.9;
+
+}
+
+
+/* ==================================================
+   33. PIE DE PÁGINA
+   ================================================== */
+
+.footer {
+
+    background: var(--azul-marino);
+
+    color: var(--blanco);
+
+    border-top: 4px solid var(--dorado);
+
+}
+
+.footer-grid {
+
+    display: grid;
+
+    grid-template-columns: 1.5fr 1fr 1fr;
+
+    gap: 50px;
+
+    padding: 55px 0;
+
+}
+
+.footer-logo {
+
+    width: 90px;
+    height: 90px;
+
+    object-fit: contain;
+
+    margin-bottom: 18px;
+
+}
+
+.footer h3 {
+
+    font-size: 15px;
+
+    font-weight: 700;
+
+    margin-bottom: 18px;
+
+}
+
+.footer p,
+.footer a {
+
+    color: #cbd5e1;
+
+    font-size: 12px;
+
+    line-height: 1.9;
+
+    overflow-wrap: anywhere;
+
+}
+
+.footer-enlaces,
+.footer-contacto {
+
+    display: flex;
+    flex-direction: column;
+
+    gap: 8px;
+
+}
+
+.footer-contacto i {
+
+    color: var(--dorado-claro);
+
+    margin-right: 7px;
+
+}
+
+.footer a:hover {
+
+    color: var(--dorado-claro);
+
+}
+
+.footer-inferior {
+
+    border-top: 1px solid rgba(255, 255, 255, .12);
+
+    text-align: center;
+
+    padding: 22px 15px;
+
+}
+
+.footer-inferior p {
+
+    font-size: 10px;
+
+    margin: 3px 0;
+
+}
+
+
+/* ==================================================
+   34. BOTÓN PARA REGRESAR ARRIBA
+   ================================================== */
+
+.volver-arriba {
+
+    position: fixed;
+
+    bottom: 25px;
+    right: 25px;
+
+    z-index: 900;
+
+    width: 48px;
+    height: 48px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: var(--azul-institucional);
+
+    color: var(--blanco);
+
+    border: none;
+
+    border-radius: 50%;
+
+    font-size: 18px;
+
+    box-shadow: var(--sombra-hover);
+
+    opacity: 0;
+
+    visibility: hidden;
+
+    transform: translateY(15px);
+
+    transition: var(--transicion);
+
+}
+
+.volver-arriba.visible {
+
+    opacity: 1;
+
+    visibility: visible;
+
+    transform: translateY(0);
+
+}
+
+.volver-arriba:hover {
+
+    background: var(--dorado);
+
+    color: var(--azul-marino);
+
+}
+
+
+/* ==================================================
+   35. ANIMACIONES
+   ================================================== */
+
+@keyframes aparecer {
+
+    from {
+
+        opacity: 0;
+
+        transform: translateY(18px);
+
+    }
+
+    to {
+
+        opacity: 1;
+
+        transform: translateY(0);
+
+    }
+
+}
+
+@keyframes abrirModal {
+
+    from {
+
+        opacity: 0;
+
+        transform: scale(.95);
+
+    }
+
+    to {
+
+        opacity: 1;
+
+        transform: scale(1);
+
+    }
+
+}
+
+
+/* ==================================================
+   36. BARRA DE DESPLAZAMIENTO
+   ================================================== */
+
+::-webkit-scrollbar {
+
+    width: 9px;
+    height: 7px;
+
+}
+
+::-webkit-scrollbar-track {
+
+    background: var(--fondo);
+
+}
+
+::-webkit-scrollbar-thumb {
+
+    background: #9aacc4;
+
+    border-radius: 10px;
+
+}
+
+::-webkit-scrollbar-thumb:hover {
+
+    background: var(--azul-institucional);
+
+}
+
+
+/* ==================================================
+   37. DISEÑO RESPONSIVO
+   COMPUTADORAS PEQUEÑAS
+   ================================================== */
+
+@media (max-width: 1200px) {
+
+    .encabezado-contenido {
+
+        width: 94%;
+
+    }
+
+    .identidad-texto h1 {
+
+        font-size: 15px;
+
+    }
+
+    .navegacion {
+
+        gap: 15px;
+
+    }
+
+    .categorias-grid {
+
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+
+    }
+
+    .contacto-grid {
+
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+
+    }
+
+    .filtros-grid {
+
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+
+    }
+
+}
+
+
+/* ==================================================
+   38. DISEÑO RESPONSIVO
+   TABLETAS
+   ================================================== */
+
+@media (max-width: 992px) {
+
+    .menu-movil {
+
+        display: block;
+
+    }
+
+    .navegacion {
+
+        display: none;
+
+        position: absolute;
+
+        top: 100%;
+        left: 0;
+
+        width: 100%;
+
+        background: var(--azul-marino);
+
+        padding: 25px;
+
+        flex-direction: column;
+
+        align-items: stretch;
+
+        gap: 20px;
+
+        border-bottom: 3px solid var(--dorado);
+
+    }
+
+    .navegacion.activo {
+
+        display: flex;
+
+    }
+
+    .btn-administracion {
+
+        justify-content: center;
+
+    }
+
+    .estadisticas-grid {
+
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+
+    }
+
+    .categorias-grid,
+    .convenios-grid {
+
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+
+    }
+
+    .modal-beneficios-grid {
+
+        grid-template-columns: 1fr;
+
+    }
+
+    .modal-vigencia {
+
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+
+    }
+
+    .footer-grid {
+
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+
+        gap: 30px;
+
+    }
+
+}
+
+
+/* ==================================================
+   39. DISEÑO RESPONSIVO
+   CELULARES
+   ================================================== */
+
+@media (max-width: 600px) {
+
+    html {
+
+        scroll-padding-top: 90px;
+
+    }
+
+    .contenedor {
+
+        width: 92%;
+
+    }
+
+    .encabezado-contenido {
+
+        min-height: 75px;
+
+        gap: 12px;
+
+        padding: 12px 0;
+
+    }
+
+    .identidad-institucional {
+
+        gap: 10px;
+
+    }
+
+    .logo-ump {
+
+        width: 48px;
+        height: 48px;
+
+    }
+
+    .identidad-texto h1 {
+
+        font-size: 12px;
+
+    }
+
+    .identidad-texto p {
+
+        font-size: 9px;
+
+        letter-spacing: 0;
+
+    }
+
+    .hero {
+
+        min-height: 360px;
+
+        padding: 55px 0 85px;
+
+    }
+
+    .hero-etiqueta {
+
+        font-size: 10px;
+
+        letter-spacing: 2px;
+
+    }
+
+    .hero h2 {
+
+        font-size: 30px;
+
+    }
+
+    .hero p {
+
+        font-size: 13px;
+
+    }
+
+    .estadisticas {
+
+        margin-top: -35px;
+
+        margin-bottom: 40px;
+
+    }
+
+    .estadisticas-grid {
+
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+
+        gap: 12px;
+
+    }
+
+    .tarjeta-estadistica:last-child {
+
+        grid-column: 1 / -1;
+
+    }
+
+    .tarjeta-estadistica {
+
+        padding: 20px 10px;
+
+    }
+
+    .numero-estadistica {
+
+        font-size: 30px;
+
+    }
+
+    .tarjeta-estadistica h3 {
+
+        font-size: 10px;
+
+    }
+
+    .icono-estadistica {
+
+        font-size: 23px;
+
+    }
+
+    .categorias-grid,
+    .convenios-grid,
+    .contacto-grid,
+    .filtros-grid,
+    .modal-contactos,
+    .footer-grid {
+
+        grid-template-columns: 1fr;
+
+    }
+
+    .categorias-grid {
+
+        gap: 18px;
+
+    }
+
+    .tarjeta-categoria {
+
+        padding: 25px 20px;
+
+    }
+
+    .seccion-categorias,
+    .seccion-directorio,
+    .seccion-contacto {
+
+        padding: 45px 0;
+
+    }
+
+    .panel-filtros {
+
+        padding: 18px;
+
+    }
+
+    .btn-limpiar {
+
+        width: 100%;
+
+    }
+
+    .leyenda-estados {
+
+        gap: 7px;
+
+    }
+
+    .leyenda-item {
+
+        font-size: 9px;
+
+        padding: 6px 9px;
+
+    }
+
+    .convenio-imagen {
+
+        height: 170px;
+
+    }
+
+    .convenio-contenido {
+
+        padding: 20px;
+
+    }
+
+    .vista-lista .tarjeta-convenio {
+
+        flex-direction: column;
+
+    }
+
+    .vista-lista .convenio-imagen {
+
+        width: 100%;
+
+        height: 160px;
+
+        min-height: 0;
+
+        border-right: none;
+
+        border-bottom: 1px solid var(--borde);
+
+    }
+
+    .vista-lista .btn-detalles {
+
+        width: 100%;
+
+    }
+
+    .modal {
+
+        width: 95%;
+
+        max-height: 92vh;
+
+        border-radius: 15px;
+
+    }
+
+    .modal-encabezado {
+
+        padding: 45px 18px 25px;
+
+    }
+
+    .modal-logo,
+    #modal-logo {
+
+        width: 170px;
+        height: 95px;
+
+    }
+
+    #modal-titulo {
+
+        font-size: 23px;
+
+    }
+
+    .modal-informacion {
+
+        padding: 20px;
+
+    }
+
+    .modal-pestanas {
+
+        justify-content: flex-start;
+
+    }
+
+    .pestana {
+
+        padding: 15px 12px;
+
+        font-size: 11px;
+
+    }
+
+    .modal-beneficio {
+
+        padding: 15px;
+
+        gap: 12px;
+
+    }
+
+    .modal-beneficio-porcentaje {
+
+        min-width: 65px;
+
+        min-height: 65px;
+
+        font-size: 23px;
+
+    }
+
+    .modal-vigencia {
+
+        gap: 10px;
+
+    }
+
+    .dato-vigencia {
+
+        padding: 15px;
+
+    }
+
+    .dato-vigencia strong {
+
+        font-size: 11px;
+
+    }
+
+    .renovacion-grid {
+
+        gap: 8px;
+
+    }
+
+    .renovacion-item {
+
+        padding: 18px 8px;
+
+    }
+
+    .renovacion-valor {
+
+        font-size: 25px;
+
+    }
+
+    .renovacion-titulo {
+
+        font-size: 10px;
+
+    }
+
+    .documento-convenio {
+
+        flex-wrap: wrap;
+
+        padding: 18px;
+
+    }
+
+    .btn-documento {
+
+        width: 100%;
+
+    }
+
+    .btn-whatsapp,
+    .btn-sitio-web {
+
+        width: 100%;
+
+        margin-right: 0;
+
+    }
+
+    .footer-grid {
+
+        text-align: center;
+
+        gap: 30px;
+
+    }
+
+    .footer-logo {
+
+        margin: 0 auto 20px;
+
+    }
+
+    .volver-arriba {
+
+        width: 42px;
+        height: 42px;
+
+        bottom: 15px;
+        right: 15px;
+
+    }
+
+}
+
+
+/* ==================================================
+   40. CELULARES PEQUEÑOS
+   ================================================== */
+
+@media (max-width: 360px) {
+
+    .modal-vigencia {
+
+        grid-template-columns: 1fr;
+
+    }
+
+    .renovacion-grid {
+
+        grid-template-columns: 1fr;
+
+    }
+
+    .beneficio-porcentaje {
+
+        font-size: 18px;
+
+    }
+
+    .beneficio-titulo {
+
+        font-size: 9px;
+
+    }
+
+}
+
+
+/* ==================================================
+   41. ACCESIBILIDAD
+   ================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+
+        animation: none !important;
+
+        transition: none !important;
+
+        scroll-behavior: auto !important;
+
+    }
+
+}
+
+
+/* ==================================================
+   FIN DEL ARCHIVO CSS
+   UNIVERSIDAD MOTOLINÍA DEL PEDREGAL
+   ================================================== */
+
