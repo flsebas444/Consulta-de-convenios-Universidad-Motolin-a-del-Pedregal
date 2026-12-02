@@ -1,0 +1,2083 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <meta name="description"
+          content="Portal de consulta de convenios, alianzas y beneficios de la Universidad Motolinía del Pedregal.">
+
+    <meta name="theme-color" content="#0d2245">
+
+    <title>
+        Portal de Convenios | Universidad Motolinía del Pedregal
+    </title>
+
+    <!-- ICONO DE LA PÁGINA -->
+
+    <link rel="icon"
+          type="image/png"
+          href="./img/logo-ump.png">
+
+    <!-- TIPOGRAFÍA -->
+
+    <link rel="preconnect"
+          href="https://fonts.googleapis.com">
+
+    <link rel="preconnect"
+          href="https://fonts.gstatic.com"
+          crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&display=swap"
+          rel="stylesheet">
+
+    <!-- FONT AWESOME -->
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+    <!-- ARCHIVO CSS -->
+
+    <link rel="stylesheet" href="./style.css">
+
+</head>
+
+
+<body>
+
+
+    <!-- ==========================================
+         ENCABEZADO INSTITUCIONAL
+    =========================================== -->
+
+    <header class="encabezado" id="inicio">
+
+        <div class="contenedor encabezado-contenido">
+
+            <a href="#inicio" class="identidad-institucional">
+
+                <img
+                    src="./img/logo-ump.png"
+                    alt="Universidad Motolinía del Pedregal"
+                    class="logo-ump">
+
+                <div class="identidad-texto">
+
+                    <h1>
+                        Universidad Motolinía del Pedregal
+                    </h1>
+
+                    <p>Vinculación Institucional</p>
+
+                </div>
+
+            </a>
+
+
+            <!-- MENÚ MÓVIL -->
+
+            <button
+                type="button"
+                class="menu-movil"
+                id="menu-movil"
+                aria-label="Abrir menú"
+                aria-controls="navegacion"
+                aria-expanded="false">
+
+                <i class="fa-solid fa-bars"></i>
+
+            </button>
+
+
+            <!-- NAVEGACIÓN -->
+
+            <nav class="navegacion" id="navegacion">
+
+                <a href="#inicio">Inicio</a>
+
+                <a href="#categorias">Convenios</a>
+
+                <a href="#directorio">Directorio</a>
+
+                <a href="#contacto">Contacto</a>
+
+                <button
+                    type="button"
+                    class="btn-administracion"
+                    id="btn-administracion">
+
+                    <i class="fa-solid fa-user-lock"></i>
+
+                    Administración
+
+                </button>
+
+            </nav>
+
+        </div>
+
+    </header>
+
+
+
+    <main>
+
+
+        <!-- ==========================================
+             PORTADA PRINCIPAL
+        =========================================== -->
+
+        <section class="hero">
+
+            <div class="contenedor hero-contenido">
+
+                <span class="hero-etiqueta">
+
+                    VINCULACIÓN INSTITUCIONAL
+
+                </span>
+
+                <h2>
+
+                    Portal de Consulta de Convenios
+
+                </h2>
+
+                <p>
+
+                    Descubre las alianzas, oportunidades y
+                    beneficios que la Universidad Motolinía
+                    del Pedregal pone a disposición de su
+                    comunidad universitaria.
+
+                </p>
+
+                <a href="#directorio" class="btn-explorar">
+
+                    <i class="fa-solid fa-magnifying-glass"></i>
+
+                    Explorar convenios
+
+                </a>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- ==========================================
+             ESTADÍSTICAS GENERALES
+        =========================================== -->
+
+        <section class="estadisticas"
+                 aria-label="Estadísticas de convenios">
+
+            <div class="contenedor estadisticas-grid">
+
+
+                <!-- TOTAL -->
+
+                <article class="tarjeta-estadistica total">
+
+                    <div class="icono-estadistica">
+
+                        <i class="fa-solid fa-handshake"></i>
+
+                    </div>
+
+                    <span class="numero-estadistica"
+                          id="total-convenios">
+
+                        —
+
+                    </span>
+
+                    <h3>Total de convenios</h3>
+
+                </article>
+
+
+                <!-- VIGENTES -->
+
+                <article class="tarjeta-estadistica vigente">
+
+                    <div class="icono-estadistica">
+
+                        <i class="fa-solid fa-circle-check"></i>
+
+                    </div>
+
+                    <span class="numero-estadistica"
+                          id="total-vigentes">
+
+                        —
+
+                    </span>
+
+                    <h3>Convenios vigentes</h3>
+
+                </article>
+
+
+                <!-- PRÓXIMOS A VENCER -->
+
+                <article class="tarjeta-estadistica por-vencer">
+
+                    <div class="icono-estadistica">
+
+                        <i class="fa-solid fa-clock"></i>
+
+                    </div>
+
+                    <span class="numero-estadistica"
+                          id="total-por-vencer">
+
+                        —
+
+                    </span>
+
+                    <h3>Próximos a vencer</h3>
+
+                </article>
+
+
+                <!-- VENCIDOS -->
+
+                <article class="tarjeta-estadistica vencido">
+
+                    <div class="icono-estadistica">
+
+                        <i class="fa-solid fa-calendar-xmark"></i>
+
+                    </div>
+
+                    <span class="numero-estadistica"
+                          id="total-vencidos">
+
+                        —
+
+                    </span>
+
+                    <h3>Convenios vencidos</h3>
+
+                </article>
+
+
+                <!-- PENDIENTES -->
+
+                <article class="tarjeta-estadistica pendiente">
+
+                    <div class="icono-estadistica">
+
+                        <i class="fa-solid fa-calendar-plus"></i>
+
+                    </div>
+
+                    <span class="numero-estadistica"
+                          id="total-pendientes">
+
+                        —
+
+                    </span>
+
+                    <h3>Pendientes de iniciar</h3>
+
+                </article>
+
+
+            </div>
+
+        </section>
+
+
+
+        <!-- ==========================================
+             CATEGORÍAS DE CONVENIOS
+        =========================================== -->
+
+        <section class="seccion-categorias" id="categorias">
+
+            <div class="contenedor">
+
+                <div class="encabezado-seccion">
+
+                    <span class="subtitulo-seccion">
+
+                        NUESTRAS ALIANZAS
+
+                    </span>
+
+                    <h2>Tipos de convenios</h2>
+
+                    <p>
+
+                        Selecciona una categoría para conocer
+                        las oportunidades disponibles.
+
+                    </p>
+
+                </div>
+
+
+                <div class="categorias-grid">
+
+
+                    <!-- ACADÉMICOS -->
+
+                    <article class="tarjeta-categoria">
+
+                        <div class="icono-categoria">
+
+                            <i class="fa-solid fa-graduation-cap"></i>
+
+                        </div>
+
+                        <h3>Académicos</h3>
+
+                        <p>
+
+                            Colaboración académica, formación
+                            y desarrollo educativo.
+
+                        </p>
+
+                        <span class="cantidad-categoria"
+                              data-contador="academicos">
+
+                            — convenios
+
+                        </span>
+
+                        <button
+                            type="button"
+                            class="btn-categoria"
+                            data-categoria="academicos"
+                            aria-pressed="false">
+
+                            Consultar convenios
+
+                            <i class="fa-solid fa-arrow-right"></i>
+
+                        </button>
+
+                    </article>
+
+
+                    <!-- BENEFICIOS -->
+
+                    <article class="tarjeta-categoria">
+
+                        <div class="icono-categoria">
+
+                            <i class="fa-solid fa-gift"></i>
+
+                        </div>
+
+                        <h3>Beneficios</h3>
+
+                        <p>
+
+                            Becas, descuentos y beneficios
+                            exclusivos para las comunidades
+                            beneficiarias.
+
+                        </p>
+
+                        <span class="cantidad-categoria"
+                              data-contador="beneficios">
+
+                            — convenios
+
+                        </span>
+
+                        <button
+                            type="button"
+                            class="btn-categoria"
+                            data-categoria="beneficios"
+                            aria-pressed="false">
+
+                            Consultar convenios
+
+                            <i class="fa-solid fa-arrow-right"></i>
+
+                        </button>
+
+                    </article>
+
+
+                    <!-- EMPRESARIAL -->
+
+                    <article class="tarjeta-categoria">
+
+                        <div class="icono-categoria">
+
+                            <i class="fa-solid fa-building"></i>
+
+                        </div>
+
+                        <h3>Empresarial</h3>
+
+                        <p>
+
+                            Alianzas estratégicas con empresas
+                            y organizaciones.
+
+                        </p>
+
+                        <span class="cantidad-categoria"
+                              data-contador="empresarial">
+
+                            — convenios
+
+                        </span>
+
+                        <button
+                            type="button"
+                            class="btn-categoria"
+                            data-categoria="empresarial"
+                            aria-pressed="false">
+
+                            Consultar convenios
+
+                            <i class="fa-solid fa-arrow-right"></i>
+
+                        </button>
+
+                    </article>
+
+
+                    <!-- INTERCAMBIO -->
+
+                    <article class="tarjeta-categoria">
+
+                        <div class="icono-categoria">
+
+                            <i class="fa-solid fa-earth-americas"></i>
+
+                        </div>
+
+                        <h3>Académico / Intercambio</h3>
+
+                        <p>
+
+                            Movilidad estudiantil e intercambio
+                            académico nacional e internacional.
+
+                        </p>
+
+                        <span class="cantidad-categoria"
+                              data-contador="intercambio">
+
+                            — convenios
+
+                        </span>
+
+                        <button
+                            type="button"
+                            class="btn-categoria"
+                            data-categoria="intercambio"
+                            aria-pressed="false">
+
+                            Consultar convenios
+
+                            <i class="fa-solid fa-arrow-right"></i>
+
+                        </button>
+
+                    </article>
+
+
+                    <!-- BOLSA DE TRABAJO -->
+
+                    <article class="tarjeta-categoria">
+
+                        <div class="icono-categoria">
+
+                            <i class="fa-solid fa-briefcase"></i>
+
+                        </div>
+
+                        <h3>Bolsa de trabajo</h3>
+
+                        <p>
+
+                            Oportunidades laborales para
+                            estudiantes y egresados.
+
+                        </p>
+
+                        <span class="cantidad-categoria"
+                              data-contador="bolsa">
+
+                            — convenios
+
+                        </span>
+
+                        <button
+                            type="button"
+                            class="btn-categoria"
+                            data-categoria="bolsa"
+                            aria-pressed="false">
+
+                            Consultar convenios
+
+                            <i class="fa-solid fa-arrow-right"></i>
+
+                        </button>
+
+                    </article>
+
+
+                    <!-- PRÁCTICAS PROFESIONALES -->
+
+                    <article class="tarjeta-categoria">
+
+                        <div class="icono-categoria">
+
+                            <i class="fa-solid fa-clipboard-list"></i>
+
+                        </div>
+
+                        <h3>Prácticas profesionales</h3>
+
+                        <p>
+
+                            Espacios para fortalecer las
+                            competencias y la experiencia
+                            profesional.
+
+                        </p>
+
+                        <span class="cantidad-categoria"
+                              data-contador="practicas">
+
+                            — convenios
+
+                        </span>
+
+                        <button
+                            type="button"
+                            class="btn-categoria"
+                            data-categoria="practicas"
+                            aria-pressed="false">
+
+                            Consultar convenios
+
+                            <i class="fa-solid fa-arrow-right"></i>
+
+                        </button>
+
+                    </article>
+
+
+                    <!-- SERVICIO SOCIAL -->
+
+                    <article class="tarjeta-categoria">
+
+                        <div class="icono-categoria">
+
+                            <i class="fa-solid fa-hand-holding-heart"></i>
+
+                        </div>
+
+                        <h3>Servicio social</h3>
+
+                        <p>
+
+                            Participación en proyectos sociales,
+                            institucionales y comunitarios.
+
+                        </p>
+
+                        <span class="cantidad-categoria"
+                              data-contador="servicio">
+
+                            — convenios
+
+                        </span>
+
+                        <button
+                            type="button"
+                            class="btn-categoria"
+                            data-categoria="servicio"
+                            aria-pressed="false">
+
+                            Consultar convenios
+
+                            <i class="fa-solid fa-arrow-right"></i>
+
+                        </button>
+
+                    </article>
+
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- ==========================================
+             DIRECTORIO DE CONVENIOS
+        =========================================== -->
+
+        <section class="seccion-directorio" id="directorio">
+
+            <div class="contenedor">
+
+                <div class="encabezado-seccion">
+
+                    <span class="subtitulo-seccion">
+
+                        CONSULTA INSTITUCIONAL
+
+                    </span>
+
+                    <h2>Directorio de convenios</h2>
+
+                    <p>
+
+                        Consulta las instituciones, beneficios,
+                        requisitos y periodos de vigencia.
+
+                    </p>
+
+                </div>
+
+
+
+                <!-- BUSCADOR Y FILTROS -->
+
+                <div class="panel-filtros">
+
+
+                    <!-- BUSCADOR -->
+
+                    <div class="grupo-buscador">
+
+                        <label for="buscador">
+
+                            Buscar convenio
+
+                        </label>
+
+                        <div class="campo-buscador">
+
+                            <i class="fa-solid fa-magnifying-glass"></i>
+
+                            <input
+                                type="search"
+                                id="buscador"
+                                placeholder="Buscar institución, beneficio o convenio..."
+                                autocomplete="off">
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="filtros-grid">
+
+
+                        <!-- CATEGORÍA -->
+
+                        <div class="grupo-filtro">
+
+                            <label for="filtro-categoria">
+
+                                Tipo de convenio
+
+                            </label>
+
+                            <select id="filtro-categoria">
+
+                                <option value="todos">
+                                    Todas las categorías
+                                </option>
+
+                                <option value="academicos">
+                                    Académicos
+                                </option>
+
+                                <option value="beneficios">
+                                    Beneficios
+                                </option>
+
+                                <option value="empresarial">
+                                    Empresarial
+                                </option>
+
+                                <option value="intercambio">
+                                    Académico / Intercambio
+                                </option>
+
+                                <option value="bolsa">
+                                    Bolsa de trabajo
+                                </option>
+
+                                <option value="practicas">
+                                    Prácticas profesionales
+                                </option>
+
+                                <option value="servicio">
+                                    Servicio social
+                                </option>
+
+                            </select>
+
+                        </div>
+
+
+                        <!-- VIGENCIA -->
+
+                        <div class="grupo-filtro">
+
+                            <label for="filtro-estado">
+
+                                Estado de vigencia
+
+                            </label>
+
+                            <select id="filtro-estado">
+
+                                <option value="todos">
+                                    Todos los estados
+                                </option>
+
+                                <option value="vigente">
+                                    Vigentes
+                                </option>
+
+                                <option value="por-vencer">
+                                    Próximos a vencer
+                                </option>
+
+                                <option value="vencido">
+                                    Vencidos
+                                </option>
+
+                                <option value="pendiente">
+                                    Pendientes de iniciar
+                                </option>
+
+                                <option value="sin-vigencia">
+                                    Sin vigencia determinada
+                                </option>
+
+                            </select>
+
+                        </div>
+
+
+                        <!-- ORDENAMIENTO -->
+
+                        <div class="grupo-filtro">
+
+                            <label for="ordenar">
+
+                                Ordenar por
+
+                            </label>
+
+                            <select id="ordenar">
+
+                                <option value="az">
+                                    Nombre (A-Z)
+                                </option>
+
+                                <option value="za">
+                                    Nombre (Z-A)
+                                </option>
+
+                                <option value="vencimiento">
+                                    Próximo vencimiento
+                                </option>
+
+                                <option value="recientes">
+                                    Más recientes
+                                </option>
+
+                            </select>
+
+                        </div>
+
+
+                        <!-- LIMPIAR -->
+
+                        <button
+                            type="button"
+                            class="btn-limpiar"
+                            id="limpiar-filtros">
+
+                            <i class="fa-solid fa-rotate-left"></i>
+
+                            Limpiar filtros
+
+                        </button>
+
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- SEMÁFORO DE VIGENCIAS -->
+
+                <div class="leyenda-estados">
+
+                    <span class="leyenda-item">
+
+                        <span class="punto-estado vigente"></span>
+
+                        Vigente
+
+                    </span>
+
+                    <span class="leyenda-item">
+
+                        <span class="punto-estado por-vencer"></span>
+
+                        Próximo a vencer
+
+                    </span>
+
+                    <span class="leyenda-item">
+
+                        <span class="punto-estado vencido"></span>
+
+                        Vencido
+
+                    </span>
+
+                    <span class="leyenda-item">
+
+                        <span class="punto-estado pendiente"></span>
+
+                        Pendiente de iniciar
+
+                    </span>
+
+                    <span class="leyenda-item">
+
+                        <span class="punto-estado sin-vigencia"></span>
+
+                        Sin vigencia determinada
+
+                    </span>
+
+                </div>
+
+
+
+                <!-- BARRA DE RESULTADOS -->
+
+                <div class="barra-resultados">
+
+                    <p id="contador-resultados"
+                       aria-live="polite">
+
+                        Cargando convenios...
+
+                    </p>
+
+                    <div class="controles-vista">
+
+                        <button
+                            type="button"
+                            id="vista-tarjetas"
+                            class="btn-vista activo"
+                            aria-label="Vista de tarjetas"
+                            aria-pressed="true"
+                            title="Vista de tarjetas">
+
+                            <i class="fa-solid fa-table-cells-large"></i>
+
+                        </button>
+
+                        <button
+                            type="button"
+                            id="vista-lista"
+                            class="btn-vista"
+                            aria-label="Vista de lista"
+                            aria-pressed="false"
+                            title="Vista de lista">
+
+                            <i class="fa-solid fa-list"></i>
+
+                        </button>
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- CONTENEDOR DINÁMICO -->
+
+                <div
+                    class="convenios-grid"
+                    id="contenedor-convenios">
+
+                    <!--
+                        JavaScript generará automáticamente
+                        las tarjetas de los convenios.
+                    -->
+
+                </div>
+
+
+
+                <!-- SIN RESULTADOS -->
+
+                <div
+                    class="sin-resultados"
+                    id="sin-resultados"
+                    hidden>
+
+                    <i class="fa-solid fa-folder-open"></i>
+
+                    <h3>No se encontraron convenios</h3>
+
+                    <p>
+
+                        Intenta modificar los filtros
+                        o realizar otra búsqueda.
+
+                    </p>
+
+                </div>
+
+
+
+                <!-- PAGINACIÓN -->
+
+                <div class="paginacion"
+                     id="paginacion"
+                     hidden>
+
+                    <button
+                        type="button"
+                        id="pagina-anterior"
+                        aria-label="Página anterior">
+
+                        <i class="fa-solid fa-chevron-left"></i>
+
+                        Anterior
+
+                    </button>
+
+                    <span id="numero-pagina">
+
+                        Página 1 de 1
+
+                    </span>
+
+                    <button
+                        type="button"
+                        id="pagina-siguiente"
+                        aria-label="Página siguiente">
+
+                        Siguiente
+
+                        <i class="fa-solid fa-chevron-right"></i>
+
+                    </button>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- ==========================================
+             SECCIÓN DE CONTACTO
+        =========================================== -->
+
+        <section class="seccion-contacto" id="contacto">
+
+            <div class="contenedor">
+
+                <div class="encabezado-seccion">
+
+                    <span class="subtitulo-seccion">
+
+                        ESTAMOS PARA APOYARTE
+
+                    </span>
+
+                    <h2>Contacto institucional</h2>
+
+                    <p>
+
+                        Para obtener mayor información sobre
+                        nuestros convenios y alianzas,
+                        comunícate con nosotros.
+
+                    </p>
+
+                </div>
+
+
+                <div class="contacto-grid">
+
+
+                    <!-- ÁREA RESPONSABLE -->
+
+                    <article class="tarjeta-contacto">
+
+                        <i class="fa-solid fa-building-columns"></i>
+
+                        <h3>Vinculación Institucional</h3>
+
+                        <p>
+
+                            Universidad Motolinía del Pedregal
+
+                        </p>
+
+                    </article>
+
+
+                    <!-- TELÉFONO -->
+
+                    <article class="tarjeta-contacto">
+
+                        <i class="fa-solid fa-phone"></i>
+
+                        <h3>Teléfono</h3>
+
+                        <a href="tel:+525550220834">
+
+                            55 5022 0834
+
+                        </a>
+
+                    </article>
+
+
+                    <!-- WHATSAPP -->
+
+                    <article class="tarjeta-contacto">
+
+                        <i class="fa-brands fa-whatsapp"></i>
+
+                        <h3>WhatsApp</h3>
+
+                        <a
+                            href="https://wa.me/525555680559"
+                            target="_blank"
+                            rel="noopener noreferrer">
+
+                            55 5568 0559
+
+                        </a>
+
+                    </article>
+
+
+                    <!-- CORREO -->
+
+                    <article class="tarjeta-contacto">
+
+                        <i class="fa-solid fa-envelope"></i>
+
+                        <h3>Correo electrónico</h3>
+
+                        <a href="mailto:dejecutiva@ump.mx">
+
+                            dejecutiva@ump.mx
+
+                        </a>
+
+                    </article>
+
+
+                    <!-- DIRECCIÓN -->
+
+                    <article class="tarjeta-contacto">
+
+                        <i class="fa-solid fa-location-dot"></i>
+
+                        <h3>Ubicación</h3>
+
+                        <p>
+
+                            Avenida de las Fuentes 525,
+                            Jardines del Pedregal,
+                            Álvaro Obregón,
+                            C.P. 01900, Ciudad de México.
+
+                        </p>
+
+                    </article>
+
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+    </main>
+
+
+
+    <!-- ==========================================
+         PLANTILLA DINÁMICA DE CONVENIOS
+
+         Esta plantilla será utilizada por JavaScript
+         para generar cada tarjeta del directorio.
+    =========================================== -->
+
+    <template id="plantilla-convenio">
+
+        <article class="tarjeta-convenio">
+
+
+            <!-- LOGOTIPO -->
+
+            <div class="convenio-imagen">
+
+                <img
+                    class="logo-institucion"
+                    alt=""
+                    loading="lazy">
+
+                <span class="estado-convenio"></span>
+
+            </div>
+
+
+            <!-- INFORMACIÓN PRINCIPAL -->
+
+            <div class="convenio-contenido">
+
+                <span class="tipo-convenio"></span>
+
+                <h3 class="nombre-convenio"></h3>
+
+                <p class="descripcion-convenio"></p>
+
+
+                <!-- BENEFICIOS DESTACADOS -->
+
+                <div class="beneficios-destacados">
+
+                    <!--
+                        Ejemplo:
+                        50% de inscripción
+                        25% de beca
+                        20% de educación continua
+
+                        JavaScript generará estos elementos.
+                    -->
+
+                </div>
+
+
+                <!-- VIGENCIA -->
+
+                <div class="vigencia-convenio">
+
+                    <i class="fa-solid fa-calendar-days"></i>
+
+                    <span class="fecha-vencimiento"></span>
+
+                </div>
+
+
+                <!-- DÍAS RESTANTES -->
+
+                <div class="dias-convenio">
+
+                    <i class="fa-solid fa-hourglass-half"></i>
+
+                    <span class="dias-restantes"></span>
+
+                </div>
+
+
+                <!-- BOTÓN DE DETALLES -->
+
+                <button
+                    type="button"
+                    class="btn-detalles">
+
+                    Ver detalles del convenio
+
+                    <i class="fa-solid fa-arrow-right"></i>
+
+                </button>
+
+            </div>
+
+        </article>
+
+    </template>
+
+
+
+    <!-- ==========================================
+         VENTANA EMERGENTE DEL CONVENIO
+    =========================================== -->
+
+    <dialog
+        id="modal-convenio"
+        class="modal"
+        aria-labelledby="modal-titulo">
+
+        <div class="modal-contenido">
+
+
+            <!-- CERRAR -->
+
+            <button
+                type="button"
+                class="cerrar-modal"
+                id="cerrar-modal"
+                aria-label="Cerrar información">
+
+                <i class="fa-solid fa-xmark"></i>
+
+            </button>
+
+
+
+            <!-- ENCABEZADO DEL CONVENIO -->
+
+            <div class="modal-encabezado">
+
+                <div class="modal-logo-contenedor">
+
+                    <img
+                        id="modal-logo"
+                        alt=""
+                        class="modal-logo">
+
+                </div>
+
+                <span id="modal-categoria"
+                      class="modal-categoria"></span>
+
+                <h2 id="modal-titulo"></h2>
+
+                <span id="modal-folio"
+                      class="modal-folio"></span>
+
+                <span id="modal-estado"
+                      class="estado-convenio"></span>
+
+            </div>
+
+
+
+            <!-- PESTAÑAS -->
+
+            <div class="modal-pestanas"
+                 role="tablist"
+                 aria-label="Información del convenio">
+
+                <button
+                    type="button"
+                    class="pestana activa"
+                    id="tab-beneficios"
+                    data-pestana="beneficios"
+                    role="tab"
+                    aria-controls="panel-beneficios"
+                    aria-selected="true">
+
+                    <i class="fa-solid fa-gift"></i>
+
+                    Beneficios
+
+                </button>
+
+                <button
+                    type="button"
+                    class="pestana"
+                    id="tab-requisitos"
+                    data-pestana="requisitos"
+                    role="tab"
+                    aria-controls="panel-requisitos"
+                    aria-selected="false"
+                    tabindex="-1">
+
+                    <i class="fa-solid fa-list-check"></i>
+
+                    Requisitos
+
+                </button>
+
+                <button
+                    type="button"
+                    class="pestana"
+                    id="tab-vigencia"
+                    data-pestana="vigencia"
+                    role="tab"
+                    aria-controls="panel-vigencia"
+                    aria-selected="false"
+                    tabindex="-1">
+
+                    <i class="fa-solid fa-calendar-days"></i>
+
+                    Vigencia
+
+                </button>
+
+                <button
+                    type="button"
+                    class="pestana"
+                    id="tab-contacto"
+                    data-pestana="contacto"
+                    role="tab"
+                    aria-controls="panel-contacto"
+                    aria-selected="false"
+                    tabindex="-1">
+
+                    <i class="fa-solid fa-address-card"></i>
+
+                    Contacto
+
+                </button>
+
+                <button
+                    type="button"
+                    class="pestana"
+                    id="tab-documentos"
+                    data-pestana="documentos"
+                    role="tab"
+                    aria-controls="panel-documentos"
+                    aria-selected="false"
+                    tabindex="-1">
+
+                    <i class="fa-solid fa-folder-open"></i>
+
+                    Documentos
+
+                </button>
+
+            </div>
+
+
+
+            <div class="modal-informacion">
+
+
+                <!-- ==================================
+                     PESTAÑA: BENEFICIOS
+                =================================== -->
+
+                <section
+                    class="panel-pestana activo"
+                    id="panel-beneficios"
+                    role="tabpanel"
+                    aria-labelledby="tab-beneficios">
+
+
+                    <h3>Descripción del convenio</h3>
+
+                    <p id="modal-descripcion"></p>
+
+
+                    <h3>Beneficios destacados</h3>
+
+                    <div
+                        class="modal-beneficios-grid"
+                        id="modal-beneficios-destacados">
+
+                        <!-- Tarjetas de porcentajes -->
+
+                    </div>
+
+
+                    <h3>Beneficios otorgados</h3>
+
+                    <div id="modal-beneficios"></div>
+
+
+                    <h3>¿A quién está dirigido?</h3>
+
+                    <div class="modal-publico">
+
+                        <i class="fa-solid fa-users"></i>
+
+                        <p id="modal-publico"></p>
+
+                    </div>
+
+
+                    <div
+                        class="aviso-excepciones"
+                        id="contenedor-excepciones"
+                        hidden>
+
+                        <i class="fa-solid fa-circle-info"></i>
+
+                        <div>
+
+                            <h4>Consideraciones y excepciones</h4>
+
+                            <p id="modal-excepciones"></p>
+
+                        </div>
+
+                    </div>
+
+                </section>
+
+
+
+                <!-- ==================================
+                     PESTAÑA: REQUISITOS
+                =================================== -->
+
+                <section
+                    class="panel-pestana"
+                    id="panel-requisitos"
+                    role="tabpanel"
+                    aria-labelledby="tab-requisitos"
+                    hidden>
+
+                    <h3>Requisitos de ingreso</h3>
+
+                    <div id="modal-requisitos"></div>
+
+
+                    <!-- RENOVACIÓN -->
+
+                    <div
+                        class="seccion-renovacion"
+                        id="contenedor-renovacion"
+                        hidden>
+
+                        <h3>Requisitos de renovación</h3>
+
+                        <div
+                            class="renovacion-grid"
+                            id="modal-renovacion-destacada">
+
+                            <!--
+                                Ejemplo SEP:
+
+                                9.0 de promedio
+                                80% de asistencia
+                                Sin materias reprobadas
+                            -->
+
+                        </div>
+
+                        <div id="modal-renovacion"></div>
+
+                    </div>
+
+                </section>
+
+
+
+                <!-- ==================================
+                     PESTAÑA: VIGENCIA
+                =================================== -->
+
+                <section
+                    class="panel-pestana"
+                    id="panel-vigencia"
+                    role="tabpanel"
+                    aria-labelledby="tab-vigencia"
+                    hidden>
+
+                    <h3>Periodo de vigencia</h3>
+
+                    <div class="modal-vigencia">
+
+
+                        <div class="dato-vigencia">
+
+                            <i class="fa-solid fa-file-lines"></i>
+
+                            <span>Fecha del documento</span>
+
+                            <strong id="modal-fecha-carta">
+
+                                No registrada
+
+                            </strong>
+
+                        </div>
+
+
+                        <div class="dato-vigencia">
+
+                            <i class="fa-solid fa-pen-nib"></i>
+
+                            <span>Fecha de firma</span>
+
+                            <strong id="modal-firma"></strong>
+
+                        </div>
+
+
+                        <div class="dato-vigencia">
+
+                            <i class="fa-solid fa-calendar-check"></i>
+
+                            <span>Inicio de vigencia</span>
+
+                            <strong id="modal-inicio"></strong>
+
+                        </div>
+
+
+                        <div class="dato-vigencia">
+
+                            <i class="fa-solid fa-calendar-xmark"></i>
+
+                            <span>Fecha de vencimiento</span>
+
+                            <strong id="modal-vencimiento"></strong>
+
+                        </div>
+
+
+                        <div class="dato-vigencia">
+
+                            <i class="fa-solid fa-hourglass-half"></i>
+
+                            <span>Días restantes</span>
+
+                            <strong id="modal-dias"></strong>
+
+                        </div>
+
+
+                        <div class="dato-vigencia">
+
+                            <i class="fa-solid fa-circle-check"></i>
+
+                            <span>Estado actual</span>
+
+                            <strong id="modal-estado-vigencia"></strong>
+
+                        </div>
+
+
+                    </div>
+
+
+                    <!-- BARRA DE PROGRESO -->
+
+                    <div class="progreso-vigencia">
+
+                        <div class="progreso-encabezado">
+
+                            <span>Periodo transcurrido</span>
+
+                            <strong id="porcentaje-vigencia">
+
+                                —
+
+                            </strong>
+
+                        </div>
+
+                        <progress
+                            id="barra-vigencia"
+                            max="100"
+                            value="0"
+                            aria-label="Periodo de vigencia transcurrido">
+
+                        </progress>
+
+                        <p id="mensaje-vigencia"></p>
+
+                    </div>
+
+
+                    <h3>Observaciones</h3>
+
+                    <p id="modal-observaciones"></p>
+
+                </section>
+
+
+
+                <!-- ==================================
+                     PESTAÑA: CONTACTO
+                =================================== -->
+
+                <section
+                    class="panel-pestana"
+                    id="panel-contacto"
+                    role="tabpanel"
+                    aria-labelledby="tab-contacto"
+                    hidden>
+
+                    <h3>Información de contacto</h3>
+
+                    <div class="modal-contactos">
+
+
+                        <div class="dato-contacto">
+
+                            <i class="fa-solid fa-user-tie"></i>
+
+                            <div>
+
+                                <span>Área responsable</span>
+
+                                <p id="modal-responsable"></p>
+
+                            </div>
+
+                        </div>
+
+
+                        <div class="dato-contacto">
+
+                            <i class="fa-solid fa-envelope"></i>
+
+                            <div>
+
+                                <span>Correo electrónico</span>
+
+                                <p id="modal-correo"></p>
+
+                            </div>
+
+                        </div>
+
+
+                        <div class="dato-contacto">
+
+                            <i class="fa-solid fa-phone"></i>
+
+                            <div>
+
+                                <span>Teléfono</span>
+
+                                <p id="modal-telefono"></p>
+
+                            </div>
+
+                        </div>
+
+
+                        <div class="dato-contacto">
+
+                            <i class="fa-brands fa-whatsapp"></i>
+
+                            <div>
+
+                                <span>WhatsApp</span>
+
+                                <p id="modal-whatsapp"></p>
+
+                            </div>
+
+                        </div>
+
+
+                        <div class="dato-contacto">
+
+                            <i class="fa-solid fa-location-dot"></i>
+
+                            <div>
+
+                                <span>Dirección</span>
+
+                                <p id="modal-direccion"></p>
+
+                            </div>
+
+                        </div>
+
+
+                    </div>
+
+
+                    <a
+                        id="modal-enlace-whatsapp"
+                        class="btn-whatsapp"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        hidden>
+
+                        <i class="fa-brands fa-whatsapp"></i>
+
+                        Contactar por WhatsApp
+
+                    </a>
+
+
+                    <a
+                        id="modal-sitio-web"
+                        class="btn-sitio-web"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        hidden>
+
+                        <i class="fa-solid fa-globe"></i>
+
+                        Visitar sitio oficial
+
+                    </a>
+
+                </section>
+
+
+
+                <!-- ==================================
+                     PESTAÑA: DOCUMENTOS
+                =================================== -->
+
+                <section
+                    class="panel-pestana"
+                    id="panel-documentos"
+                    role="tabpanel"
+                    aria-labelledby="tab-documentos"
+                    hidden>
+
+                    <h3>Documentación del convenio</h3>
+
+                    <p>
+
+                        Consulta los documentos institucionales
+                        autorizados para su publicación.
+
+                    </p>
+
+
+                    <!-- DOCUMENTO PRINCIPAL -->
+
+                    <div class="documento-convenio">
+
+                        <div class="icono-documento">
+
+                            <i class="fa-solid fa-file-pdf"></i>
+
+                        </div>
+
+                        <div class="documento-informacion">
+
+                            <h4>Documento del convenio</h4>
+
+                            <span>Formato PDF</span>
+
+                        </div>
+
+                        <a
+                            id="modal-documento"
+                            class="btn-documento"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            hidden>
+
+                            <i class="fa-solid fa-eye"></i>
+
+                            Consultar PDF
+
+                        </a>
+
+                    </div>
+
+
+                    <p id="documento-no-disponible">
+
+                        Documento pendiente de publicación.
+
+                    </p>
+
+
+                    <!-- OFERTA EDUCATIVA Y RVOE -->
+
+                    <div
+                        class="seccion-rvoe"
+                        id="contenedor-rvoe"
+                        hidden>
+
+                        <h3>Oferta educativa y RVOE</h3>
+
+                        <div class="tabla-responsive">
+
+                            <table class="tabla-rvoe">
+
+                                <thead>
+
+                                    <tr>
+
+                                        <th>Programa académico</th>
+
+                                        <th>Nivel</th>
+
+                                        <th>Modalidad</th>
+
+                                        <th>RVOE</th>
+
+                                        <th>Fecha de otorgamiento</th>
+
+                                        <th>Estado</th>
+
+                                    </tr>
+
+                                </thead>
+
+                                <tbody id="modal-tabla-rvoe">
+
+                                    <!-- Registros dinámicos -->
+
+                                </tbody>
+
+                            </table>
+
+                        </div>
+
+                        <a
+                            href="https://sirvoes.sep.gob.mx/sirvoes/mvc/consultas"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            class="btn-consulta-rvoe">
+
+                            <i class="fa-solid fa-arrow-up-right-from-square"></i>
+
+                            Consultar SIRVOES
+
+                        </a>
+
+                    </div>
+
+                </section>
+
+
+            </div>
+
+
+            <!-- PIE DE LA VENTANA -->
+
+            <div class="modal-pie">
+
+                <p>
+
+                    Universidad Motolinía del Pedregal
+
+                    <span> | Vinculación Institucional</span>
+
+                </p>
+
+            </div>
+
+
+        </div>
+
+    </dialog>
+
+
+
+    <!-- ==========================================
+         VENTANA DE ADMINISTRACIÓN
+
+         La autenticación se incorporará posteriormente.
+    =========================================== -->
+
+    <dialog
+        class="modal modal-administracion"
+        id="modal-administracion"
+        aria-labelledby="titulo-administracion">
+
+        <div class="modal-contenido">
+
+            <button
+                type="button"
+                id="cerrar-administracion"
+                class="cerrar-modal"
+                aria-label="Cerrar administración">
+
+                <i class="fa-solid fa-xmark"></i>
+
+            </button>
+
+            <div class="administracion-encabezado">
+
+                <img
+                    src="./img/logo-ump.png"
+                    alt="Universidad Motolinía del Pedregal">
+
+                <h2 id="titulo-administracion">
+
+                    Administración de convenios
+
+                </h2>
+
+                <p>Acceso institucional</p>
+
+            </div>
+
+            <div class="aviso-administracion">
+
+                <i class="fa-solid fa-lock"></i>
+
+                <h3>Módulo en desarrollo</h3>
+
+                <p>
+
+                    El acceso administrativo estará disponible
+                    cuando se implemente la autenticación
+                    institucional.
+
+                </p>
+
+            </div>
+
+        </div>
+
+    </dialog>
+
+
+
+    <!-- ==========================================
+         PIE DE PÁGINA
+    =========================================== -->
+
+    <footer class="footer">
+
+        <div class="contenedor footer-grid">
+
+
+            <!-- IDENTIDAD -->
+
+            <div class="footer-identidad">
+
+                <img
+                    src="./img/logo-ump.png"
+                    alt="Universidad Motolinía del Pedregal"
+                    class="footer-logo">
+
+                <h3>
+
+                    Universidad Motolinía del Pedregal
+
+                </h3>
+
+                <p>Ardens et Lucens</p>
+
+                <p>Vinculación Institucional</p>
+
+            </div>
+
+
+            <!-- ENLACES -->
+
+            <div class="footer-enlaces">
+
+                <h3>Enlaces rápidos</h3>
+
+                <a href="#inicio">Inicio</a>
+
+                <a href="#categorias">Tipos de convenios</a>
+
+                <a href="#directorio">Directorio</a>
+
+                <a href="#contacto">Contacto</a>
+
+            </div>
+
+
+            <!-- CONTACTO -->
+
+            <div class="footer-contacto">
+
+                <h3>Contacto</h3>
+
+                <p>
+
+                    <i class="fa-solid fa-location-dot"></i>
+
+                    Av. de las Fuentes 525,
+                    Jardines del Pedregal,
+                    Ciudad de México.
+
+                </p>
+
+                <a href="tel:+525550220834">
+
+                    <i class="fa-solid fa-phone"></i>
+
+                    55 5022 0834
+
+                </a>
+
+                <a href="mailto:dejecutiva@ump.mx">
+
+                    <i class="fa-solid fa-envelope"></i>
+
+                    dejecutiva@ump.mx
+
+                </a>
+
+            </div>
+
+
+        </div>
+
+
+        <div class="footer-inferior">
+
+            <p>
+
+                &copy; <span id="anio-actual">2026</span>
+
+                Universidad Motolinía del Pedregal.
+
+                Todos los derechos reservados.
+
+            </p>
+
+            <p>
+
+                Portal de Consulta de Convenios |
+                Vinculación Institucional
+
+            </p>
+
+        </div>
+
+    </footer>
+
+
+
+    <!-- ==========================================
+         BOTÓN PARA REGRESAR ARRIBA
+    =========================================== -->
+
+    <button
+        type="button"
+        class="volver-arriba"
+        id="volver-arriba"
+        aria-label="Volver al inicio"
+        title="Volver al inicio">
+
+        <i class="fa-solid fa-arrow-up"></i>
+
+    </button>
+
+
+
+    <!-- ==========================================
+         JAVASCRIPT
+    =========================================== -->
+
+    <script src="./script.js" defer></script>
+
+
+</body>
+
+</html>
